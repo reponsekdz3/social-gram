@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
+// FIX: Corrected import paths
 import { UserStory } from '../../types';
-import { XMarkIcon, ChevronLeftIcon, ChevronRightIcon, PaperAirplaneIcon, FaceSmileIcon } from '../../constants';
+import { XMarkIcon, ChevronLeftIcon, ChevronRightIcon, PaperAirplaneIcon } from '../../constants';
 import { Link } from 'react-router-dom';
 
 interface StoryViewerProps {

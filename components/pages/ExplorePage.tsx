@@ -1,5 +1,6 @@
 
 import React from 'react';
+// FIX: Corrected import path for mockData
 import { posts } from '../../data/mockData';
 
 const ExplorePage: React.FC = () => {

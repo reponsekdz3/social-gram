@@ -1,103 +1,85 @@
-
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Post as PostType } from '../../types';
-import { users } from '../../data/mockData';
-// Fix: Imported HeartIconSolid to be used for the like animation.
-import { HeartIcon, ChatBubbleOvalLeftEllipsisIcon, PaperAirplaneIcon, BookmarkIcon, EllipsisHorizontalIcon, HeartIconSolid } from '../../constants';
+import {
+    HeartIcon,
+    ChatBubbleOvalLeftEllipsisIcon,
+    PaperAirplaneIcon,
+    BookmarkIcon,
+    EllipsisHorizontalIcon,
+    HeartIconOutline,
+    BookmarkIconOutline
+} from '../../constants';
 import CommentsModal from './CommentsModal';
 import LikesModal from './LikesModal';
 import ShareModal from './ShareModal';
-import { Link } from 'react-router-dom';
+import { users } from '../../data/mockData';
 
 interface PostProps {
     post: PostType;
 }
 
-const Post: React.FC<PostProps> = ({ post: initialPost }) => {
-    const [post, setPost] = useState(initialPost);
-    const [showComments, setShowComments] = useState(false);
-    const [showLikes, setShowLikes] = useState(false);
-    const [showShare, setShowShare] = useState(false);
-    const [showHeartAnimation, setShowHeartAnimation] = useState(false);
+const Post: React.FC<PostProps> = ({ post }) => {
+    const [isLiked, setIsLiked] = useState(post.isLiked);
+    const [isBookmarked, setIsBookmarked] = useState(post.isBookmarked);
+    const [isCommentsOpen, setCommentsOpen] = useState(false);
+    const [isLikesOpen, setLikesOpen] = useState(false);
+    const [isShareOpen, setShareOpen] = useState(false);
 
-    const likedUsers = users.slice(0, Math.min(users.length, post.likes));
-
-    const handleLike = () => {
-        setPost(prevPost => ({
-            ...prevPost,
-            isLiked: !prevPost.isLiked,
-            likes: prevPost.isLiked ? prevPost.likes - 1 : prevPost.likes + 1
-        }));
-    };
-    
-    const handleDoubleClickLike = () => {
-        if (!post.isLiked) {
-            handleLike();
-            setShowHeartAnimation(true);
-            setTimeout(() => setShowHeartAnimation(false), 800);
-        }
-    };
-
-    const handleBookmark = () => {
-        setPost(prevPost => ({ ...prevPost, isBookmarked: !prevPost.isBookmarked }));
-    };
+    const toggleLike = () => setIsLiked(!isLiked);
+    const toggleBookmark = () => setIsBookmarked(!isBookmarked);
 
     return (
-        <article className="bg-foreground rounded-lg shadow-sm mb-6 border border-foreground-light">
-            <header className="flex items-center p-3">
-                <Link to={`/profile/${post.user.username}`} className="flex items-center">
-                    <img src={post.user.avatar} alt={post.user.username} className="w-9 h-9 rounded-full" />
-                    <p className="font-semibold ml-3 text-sm">{post.user.username}</p>
-                </Link>
-                <button className="ml-auto"><EllipsisHorizontalIcon /></button>
-            </header>
+        <>
+            <article className="bg-foreground rounded-lg shadow-sm border border-foreground-light">
+                <header className="p-4 flex items-center">
+                    <Link to={`/profile/${post.user.username}`} className="flex items-center">
+                        <img src={post.user.avatar} alt={post.user.username} className="w-10 h-10 rounded-full" />
+                        <span className="ml-3 font-semibold">{post.user.username}</span>
+                    </Link>
+                    <button className="ml-auto"><EllipsisHorizontalIcon className="w-6 h-6" /></button>
+                </header>
 
-            <div className="relative bg-black" onDoubleClick={handleDoubleClickLike}>
-                <img src={post.imageUrl} alt={post.caption} className="w-full object-contain max-h-[70vh]" />
-                {showHeartAnimation && (
-                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                        <HeartIconSolid className="text-white w-24 h-24 drop-shadow-lg animate-ping" />
+                <div>
+                    <img src={post.imageUrl} alt={post.caption} className="w-full object-cover" />
+                </div>
+
+                <footer className="p-4">
+                    <div className="flex items-center">
+                        <button onClick={toggleLike} className="p-1">
+                            {isLiked ? <HeartIcon className="w-7 h-7 text-negative" /> : <HeartIconOutline className="w-7 h-7" />}
+                        </button>
+                        <button onClick={() => setCommentsOpen(true)} className="p-1 ml-3">
+                            <ChatBubbleOvalLeftEllipsisIcon className="w-7 h-7" />
+                        </button>
+                        <button onClick={() => setShareOpen(true)} className="p-1 ml-3">
+                            <PaperAirplaneIcon className="w-7 h-7" />
+                        </button>
+                        <button onClick={toggleBookmark} className="p-1 ml-auto">
+                            {isBookmarked ? <BookmarkIcon className="w-7 h-7" /> : <BookmarkIconOutline className="w-7 h-7" />}
+                        </button>
                     </div>
-                )}
-            </div>
 
-            <footer className="p-3">
-                <div className="flex items-center">
-                    <button onClick={handleLike} className={`mr-3 transition-transform duration-200 hover:scale-110 ${post.isLiked ? 'text-red-500' : ''}`}>
-                        <HeartIcon isFilled={post.isLiked} />
-                    </button>
-                    <button onClick={() => setShowComments(true)} className="mr-3 transition-transform duration-200 hover:scale-110">
-                        <ChatBubbleOvalLeftEllipsisIcon />
-                    </button>
-                    <button onClick={() => setShowShare(true)} className="transition-transform duration-200 hover:scale-110">
-                        <PaperAirplaneIcon />
-                    </button>
-                    <button onClick={handleBookmark} className={`ml-auto transition-transform duration-200 hover:scale-110 ${post.isBookmarked ? 'text-primary' : ''}`}>
-                        <BookmarkIcon isFilled={post.isBookmarked} />
-                    </button>
-                </div>
+                    <div className="mt-2 text-sm">
+                        <button onClick={() => setLikesOpen(true)} className="font-semibold">{post.likes + (isLiked && !post.isLiked ? 1 : !isLiked && post.isLiked ? -1 : 0)} likes</button>
+                        <p className="mt-1">
+                            <Link to={`/profile/${post.user.username}`} className="font-semibold">{post.user.username}</Link>
+                            <span className="ml-2">{post.caption}</span>
+                        </p>
+                        {post.comments.length > 0 && (
+                            <button onClick={() => setCommentsOpen(true)} className="text-secondary mt-1">
+                                View all {post.comments.length} comments
+                            </button>
+                        )}
+                        <p className="text-secondary text-xs mt-2 uppercase">{post.timestamp}</p>
+                    </div>
+                </footer>
+            </article>
 
-                <div className="mt-2 text-sm">
-                    <button onClick={() => setShowLikes(true)} className="font-bold">{post.likes} likes</button>
-                    <p className="mt-1">
-                        <Link to={`/profile/${post.user.username}`} className="font-bold mr-2">{post.user.username}</Link>
-                        {post.caption}
-                    </p>
-                </div>
-
-                {post.comments.length > 0 && (
-                     <button onClick={() => setShowComments(true)} className="text-secondary text-sm mt-1">
-                        View all {post.comments.length} comments
-                    </button>
-                )}
-                <p className="text-secondary text-xs mt-2 uppercase">{post.timestamp}</p>
-            </footer>
-            
-            {showComments && <CommentsModal comments={post.comments} onClose={() => setShowComments(false)} />}
-            {showLikes && <LikesModal users={likedUsers} onClose={() => setShowLikes(false)} />}
-            {showShare && <ShareModal onClose={() => setShowShare(false)} />}
-
-        </article>
+            {isCommentsOpen && <CommentsModal comments={post.comments} onClose={() => setCommentsOpen(false)} />}
+            {isLikesOpen && <LikesModal users={users} onClose={() => setLikesOpen(false)} />}
+            {isShareOpen && <ShareModal onClose={() => setShareOpen(false)} />}
+        </>
     );
 };
 

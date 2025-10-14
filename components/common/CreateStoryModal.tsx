@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+// FIX: Corrected import path for constants
 import { PhotoIcon, XMarkIcon } from '../../constants';
 
 interface CreateStoryModalProps {

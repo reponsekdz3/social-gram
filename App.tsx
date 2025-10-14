@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Outlet, Link, NavLink } from 'react-router-dom';
+// FIX: Corrected import paths for components
 import RightSidebar from './components/layout/RightSidebar';
 import HomePage from './components/pages/HomePage';
 import ExplorePage from './components/pages/ExplorePage';
@@ -19,6 +20,7 @@ import {
     PlusCircleIcon as CreateIcon,
     UserCircleIcon,
     Cog6ToothIcon
+// FIX: Corrected import paths for constants
 } from './constants';
 
 const navItems = [

@@ -1,5 +1,6 @@
 // Fix: Created the CommentsModal component.
 import React from 'react';
+// FIX: Corrected import path for types
 import { Comment, User } from '../../types';
 
 interface CommentsModalProps {

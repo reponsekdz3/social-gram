@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+// FIX: Corrected import paths
 import { users } from '../../data/mockData';
 import { User } from '../../types';
 

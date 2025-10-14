@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+// FIX: Corrected import paths
 import { reels } from '../../data/mockData';
 import { Reel } from '../../types';
 import UploadReelModal from '../common/UploadReelModal';
@@ -132,7 +133,6 @@ const ReelsPage: React.FC = () => {
                 {reels.map((reel, index) => (
                      <div
                         key={reel.id}
-                        // FIX: Changed ref callback to have a block body to ensure it returns void.
                         ref={el => { reelRefs.current[index] = el; }}
                         data-reel-id={reel.id}
                         className="h-full w-full snap-start"

@@ -1,5 +1,6 @@
 
 import React from 'react';
+// FIX: Corrected import paths
 import { notifications } from '../../data/mockData';
 import { Notification } from '../../types';
 

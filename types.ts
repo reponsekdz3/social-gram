@@ -3,12 +3,7 @@ export interface User {
     username: string;
     name: string;
     avatar: string;
-    isOnline?: boolean;
     isFollowing?: boolean;
-    bio?: string;
-    postsCount?: number;
-    followersCount?: number;
-    followingCount?: number;
 }
 
 export interface Comment {
@@ -26,20 +21,19 @@ export interface Post {
     likes: number;
     comments: Comment[];
     timestamp: string;
-    isLiked: boolean;
-    isBookmarked: boolean;
+    isLiked?: boolean;
+    isBookmarked?: boolean;
 }
 
 export interface Story {
     id: string;
     imageUrl: string;
-    duration: number; // in milliseconds
+    duration: number; // in ms
 }
 
 export interface UserStory {
     user: User;
     stories: Story[];
-    allViewed?: boolean;
 }
 
 export interface Reel {
@@ -54,23 +48,24 @@ export interface Reel {
 
 export interface Notification {
     id: string;
-    user: User;
     type: 'like' | 'comment' | 'follow';
+    user: User;
     timestamp: string;
     postImageUrl?: string;
 }
 
 export interface Message {
-    id: string;
-    sender: User;
-    content: string;
-    timestamp: string;
-    isRead: boolean;
+  id: string;
+  sender: User;
+  content: string;
+  timestamp: string;
 }
 
-export interface Chat {
-    id: string;
-    users: User[];
-    messages: Message[];
-    lastMessage: Message;
+export interface Conversation {
+  id: string;
+  user: User;
+  lastMessage: string;
+  timestamp: string;
+  unreadCount: number;
+  messages: Message[];
 }
