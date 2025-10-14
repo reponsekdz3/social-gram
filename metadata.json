@@ -1,0 +1,8 @@
+{
+  "name": "Sociagram",
+  "description": "A modern social media experience for sharing moments, connecting with friends, and exploring content. Features include posts, stories, reels, direct messaging, video/audio calls, and more.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
